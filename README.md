@@ -20,7 +20,7 @@ In Supabase Auth settings, configure the production Site URL and allowed redirec
 
 ## Deploy
 
-Build with `npm run build`; deploy the generated `dist/` directory to Vercel, Netlify, or any static host. A GitHub Actions workflow publishes this project branch to GitHub Pages at `https://n30ak.github.io/SentraOne/`; it injects the Supabase URL and browser-safe publishable key as build-step environment values (the publishable key is intentionally public and protected by RLS). Update those values in `.github/workflows/deploy.yml` if the Supabase project/key changes. `vercel.json` and `netlify.toml` also include security headers. Supabase Auth Site URL and redirect allow-list must match the actual host before sign-up and password-recovery email links are tested.
+Build with `npm run build`; deploy the generated `dist/` directory to Vercel, Netlify, or any static host. A GitHub Actions workflow is prepared to publish this project branch to `https://n30ak.github.io/SentraOne/`. The repository owner must enable **Settings → Pages → Build and deployment → GitHub Actions** once; the current Arena GitHub integration cannot change that repository setting. The workflow injects the Supabase URL and browser-safe publishable key as build-step environment values (the key is intentionally public and protected by RLS). Update those values in `.github/workflows/deploy.yml` if the Supabase project/key changes. `vercel.json` and `netlify.toml` also include security headers. Supabase Auth Site URL and redirect allow-list must match the actual host before sign-up and password-recovery email links are tested.
 
 ## MVP scope
 
