@@ -24,7 +24,7 @@ On a project, import a PNG, JPEG, WebP, or PDF floor plan (up to 15 MB). The fir
 
 ## Deploy
 
-Build with `npm run build`; deploy the generated `dist/` directory to Vercel, Netlify, or any static host. The GitHub Actions workflow publishes the active app branch to GitHub Pages. Supabase URL and browser-safe publishable key are injected at build (the key is intentionally public and data access is governed by RLS). Configure the final domain in Supabase Auth redirect allow-lists before testing verification and password-recovery flows.
+Build with `npm run build`; deploy the generated `dist/` directory to Vercel, Netlify, or any static host. The GitHub Actions workflow runs build/tests on the active feature branch and deploys to GitHub Pages from `main` only, matching the repository's protected `github-pages` environment policy. Merge the approved feature branch to `main` to publish it. Supabase URL and browser-safe publishable key are injected at build (the key is intentionally public and data access is governed by RLS). Configure the final domain in Supabase Auth redirect allow-lists before testing verification and password-recovery flows.
 
 ## MVP scope and security
 

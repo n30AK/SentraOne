@@ -3,24 +3,16 @@ name: Deploy SentraOne to GitHub Pages
 on:
   push:
     branches:
+      - main
       - arena/812e89a2-sentraone
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,10 +21,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Install dependencies
         run: npm ci
       - name: Test
@@ -40,13 +28,29 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Supabase publishable key is intentionally public in the client bundle; RLS protects data.
+          # The Supabase publishable key is intentionally public; RLS protects data.
           VITE_SUPABASE_URL: https://pyxgfnjkmeudvwpcdhyw.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_FaCHLAQiSIzs2m0eBTFZVw_zoYvmJRK
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    concurrency:
+      group: github-pages-deploy
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
