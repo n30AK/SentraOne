@@ -28,6 +28,6 @@ Build with `npm run build`; deploy the generated `dist/` directory to Vercel, Ne
 
 ## MVP scope and security
 
-Implemented: email/password authentication, workspace onboarding, organization-isolated project/lead/camera/estimate data, private floor-plan upload, 2D/3D camera visualization, planning calculations, and admin-only estimate approvals. Payroll, invoicing/tax transactions, AI agent execution, team invitations, multi-page PDF and CAD/SVG ingestion, and production accounting integrations remain planned.
+Implemented: email/password authentication, workspace onboarding, organization-isolated project/lead/camera/estimate data, private floor-plan upload, 2D/3D camera visualization, planning calculations, opt-in demo data seeding for empty workspaces, and admin-only estimate approvals. Demo data adds 2 clients, 3 sample projects, 6 cameras, 3 leads, 2 estimates, and one pending approval; names and email domains are clearly marked as examples. Payroll, invoicing/tax transactions, AI agent execution, team invitations, multi-page PDF and CAD/SVG ingestion, and production accounting integrations remain planned.
 
 Never commit `.env`, secret keys, personal data, or service-role credentials. Review and test RLS policies before adding new tables or public endpoints.
