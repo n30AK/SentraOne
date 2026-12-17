@@ -16,3 +16,22 @@ export function estimatePixelDensityPxM(resolutionMpx, sceneWidthM) {
   // Approximate horizontal pixel count assuming a 16:9 sensor image.
   return Math.sqrt(mpx * 1_000_000 * (16 / 9)) / width;
 }
+
+export function coverageSectorPoints(camera, plan, segments = 20) {
+  const centerX = Number(camera.x_percent) * 10;
+  const centerY = Number(camera.y_percent) * 6;
+  const fov = Math.min(178, Math.max(1, Number(camera.horizontal_fov) || 90));
+  const half = fov * Math.PI / 360;
+  const heading = (Number(camera.heading_deg) || 0) * Math.PI / 180;
+  const width = Number(plan?.width_m || 20);
+  const depth = Number(plan?.depth_m || 15);
+  const range = Math.min(Math.hypot(width, depth), Number(camera.scene_width_m || 12) / (2 * Math.tan(half)));
+  const radiusX = range * 1000 / width;
+  const radiusY = range * 600 / depth;
+  const points = [{ x: centerX, y: centerY }];
+  for (let i = 0; i <= segments; i++) {
+    const angle = heading - half + (2 * half * i / segments);
+    points.push({ x: centerX + radiusX * Math.cos(angle), y: centerY + radiusY * Math.sin(angle) });
+  }
+  return points;
+}
